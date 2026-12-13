@@ -1,7 +1,7 @@
 # atelier-yuu-nuget-feed
 
 - 作成日: 2026-12-13 14:55 (JST)
-- 更新日: 2026-12-13 19:30 (JST)
+- 更新日: 2026-12-13 20:00 (JST)
 - 作成者: リブラ（Claude Duet）
 
 Atelier Yuu の NuGet パッケージ（`AtelierYuu.` で始まる ID と、Atelier Yuu が出す `Ateliers.` の ID）を、Cloudflare R2 上の Sleet フィードで配布するためのリポジトリです。
@@ -11,12 +11,13 @@ Atelier Yuu の NuGet パッケージ（`AtelierYuu.` で始まる ID と、Atel
 
 - フィードの実体: Ateliers-Dev 名義の R2 バケット `ateliers-nuget-feed` の `atelier-yuu/` フォルダ（間借り）
 - バックアップ: `ateliers-nuget-feed-backup` の `atelier-yuu/` フォルダ（毎週と手動）
+- 間借りの取り決め・判断の経緯: ateliers-nuget-feed の [運用手順](https://github.com/Ateliers-Dev/ateliers-nuget-feed/blob/main/docs/operations.md) と [決定記録](https://github.com/Ateliers-Dev/ateliers-nuget-feed/blob/main/docs/decisions.md)、エージェント向けの取り決め: [AGENTS.md](AGENTS.md)
 - 処理の本体: [Ateliers-Dev/ateliers-nuget-feed-workflows](https://github.com/Ateliers-Dev/ateliers-nuget-feed-workflows) の reusable workflow（`@v1` を参照）
 - 設定: `feed.config.json`（秘密ではない値だけ）
 - 資格情報: Environment `r2-production` の Secret 4つ（main ブランチからだけ使える）
 
 同じバケットの `ateliers/` フォルダには [Ateliers-Dev/ateliers-nuget-feed](https://github.com/Ateliers-Dev/ateliers-nuget-feed) のフィードがあり、同じ ID を両方に載せることはできません。
-Atelier Yuu 用のテンプレートリポジトリは置かず、Ateliers-Dev のテンプレートを別 owner から呼んでいます。依存の向き（Atelier Yuu → Ateliers-Dev）とも合っています。
+Atelier Yuu 用の共通処理は置かず、Ateliers-Dev の共通処理を別 owner から呼んでいます。依存の向き（Atelier Yuu → Ateliers-Dev）とも合っています。
 
 ## workflow
 
