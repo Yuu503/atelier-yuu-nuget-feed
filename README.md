@@ -1,7 +1,7 @@
 # atelier-yuu-nuget-feed
 
 - 作成日: 2026-12-13 14:55 (JST)
-- 更新日: 2026-12-13 20:00 (JST)
+- 更新日: 2026-12-13 21:05 (JST)
 - 作成者: リブラ（Claude Duet）
 
 Atelier Yuu の NuGet パッケージ（`AtelierYuu.` で始まる ID と、Atelier Yuu が出す `Ateliers.` の ID）を、Cloudflare R2 上の Sleet フィードで配布するためのリポジトリです。
@@ -29,4 +29,4 @@ Atelier Yuu 用の共通処理は置かず、Ateliers-Dev の共通処理を別 
 | Backup | バックアップ用バケットへコピーする（毎週月曜 03:30 JST と手動） |
 | Restore | `restore-drill` で復元の訓練、`restore` でバックアップから戻す（確認欄に `restore atelier-yuu`） |
 
-接頭辞のルール、利用側の nuget.config、[運用手順](https://github.com/Ateliers-Dev/ateliers-nuget-feed/blob/main/docs/operations.md) は ateliers-nuget-feed の docs にあります。Atelier Yuu のフィードを使うときは、`<フィードの URL>atelier-yuu/index.json` を別のキーで足し、`AtelierYuu.*` を割り当てます。
+接頭辞のルール、利用側の nuget.config、[運用手順](https://github.com/Ateliers-Dev/ateliers-nuget-feed/blob/main/docs/operations.md) は ateliers-nuget-feed の docs にあります。Actions を使わずに一覧を見たり1つの版を削除したりするときは、Windows 用の [ateliers-sleet-gui](https://github.com/Ateliers-Dev/ateliers-sleet-gui) でフォルダに `atelier-yuu` を選びます。Atelier Yuu のフィードを使うときは、`<フィードの URL>atelier-yuu/index.json` を別のキーで足し、`AtelierYuu.*` を割り当てます。
