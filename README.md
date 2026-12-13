@@ -1,0 +1,31 @@
+# atelier-yuu-nuget-feed
+
+- 作成日: 2026-12-13 14:55 (JST)
+- 更新日: 2026-12-13 14:55 (JST)
+- 作成者: リブラ（Claude Duet）
+
+Atelier Yuu の NuGet パッケージ（`AtelierYuu.` で始まる ID と、Atelier Yuu が出す `Ateliers.` の ID）を、Cloudflare R2 上の Sleet フィードで配布するためのリポジトリです。
+フィードは匿名で読めますが、URL は積極的には公開していません。
+
+## 構成
+
+- フィードの実体: Ateliers-Dev 名義の R2 バケット `ateliers-nuget-feed` の `atelier-yuu/` フォルダ（間借り）
+- バックアップ: `ateliers-nuget-feed-backup` の `atelier-yuu/` フォルダ（毎週と手動）
+- 処理の本体: [Ateliers-Dev/template-nuget-feed](https://github.com/Ateliers-Dev/template-nuget-feed) の reusable workflow（今は `@main`）
+- 設定: `feed.config.json`（秘密ではない値だけ）
+- 資格情報: Environment `r2-production` の Secret 4つ（main ブランチからだけ使える）
+
+同じバケットの `ateliers/` フォルダには [Ateliers-Dev/ateliers-nuget-feed](https://github.com/Ateliers-Dev/ateliers-nuget-feed) のフィードがあり、同じ ID を両方に載せることはできません。
+Atelier Yuu 用のテンプレートリポジトリは置かず、Ateliers-Dev のテンプレートを別 owner から呼んでいます。依存の向き（Atelier Yuu → Ateliers-Dev）とも合っています。
+
+## workflow
+
+| workflow | すること |
+| --- | --- |
+| Smoke test | 試験用パッケージ `AtelierYuu.Feed.Smoke` で公開・匿名 restore・再公開の拒否・削除・削除後の確認を通す |
+| Publish | 公開リポジトリのブランチかタグを pack して公開する。版を空にすると csproj の版に `-preview.<実行番号>` を付ける |
+| Delete | 1つの ID とバージョンを削除する。確認欄に `ID@バージョン` が必要 |
+| Backup | バックアップ用バケットへコピーする（毎週月曜 03:30 JST と手動） |
+| Restore | `restore-drill` で復元の訓練、`restore` でバックアップから戻す（確認欄に `restore atelier-yuu`） |
+
+接頭辞のルールと利用側の nuget.config は ateliers-nuget-feed の docs にあります。Atelier Yuu のフィードを使うときは、`<フィードの URL>atelier-yuu/index.json` を別のキーで足し、`AtelierYuu.*` を割り当てます。
