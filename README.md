@@ -1,7 +1,7 @@
 # atelier-yuu-nuget-feed
 
 - 作成日: 2026-12-13 14:55 (JST)
-- 更新日: 2026-12-13 15:15 (JST)
+- 更新日: 2026-12-13 19:15 (JST)
 - 作成者: リブラ（Claude Duet）
 
 Atelier Yuu の NuGet パッケージ（`AtelierYuu.` で始まる ID と、Atelier Yuu が出す `Ateliers.` の ID）を、Cloudflare R2 上の Sleet フィードで配布するためのリポジトリです。
@@ -11,7 +11,7 @@ Atelier Yuu の NuGet パッケージ（`AtelierYuu.` で始まる ID と、Atel
 
 - フィードの実体: Ateliers-Dev 名義の R2 バケット `ateliers-nuget-feed` の `atelier-yuu/` フォルダ（間借り）
 - バックアップ: `ateliers-nuget-feed-backup` の `atelier-yuu/` フォルダ（毎週と手動）
-- 処理の本体: [Ateliers-Dev/template-nuget-feed](https://github.com/Ateliers-Dev/template-nuget-feed) の reusable workflow（今は `@main`）
+- 処理の本体: [Ateliers-Dev/ateliers-nuget-feed-workflows](https://github.com/Ateliers-Dev/ateliers-nuget-feed-workflows) の reusable workflow（今は `@main`）
 - 設定: `feed.config.json`（秘密ではない値だけ）
 - 資格情報: Environment `r2-production` の Secret 4つ（main ブランチからだけ使える）
 
