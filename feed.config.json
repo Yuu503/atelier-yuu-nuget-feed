@@ -1,0 +1,8 @@
+{
+  "bucket": "ateliers-nuget-feed",
+  "backupBucket": "ateliers-nuget-feed-backup",
+  "folder": "atelier-yuu",
+  "allowedPrefixes": ["AtelierYuu.", "Ateliers."],
+  "otherFeedFolders": ["ateliers"],
+  "smokePackageId": "AtelierYuu.Feed.Smoke"
+}
